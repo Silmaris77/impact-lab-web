@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@fontsource-variable/manrope';
 import './globals.css';
+import './enhancements.css';
 
 export const metadata: Metadata = {
   title: 'Impact Lab — Ludzie. Pomysły. Zmiana.',

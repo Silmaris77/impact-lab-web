@@ -35,7 +35,7 @@ export function ServiceDetails() {
 
   return <div className="offer-service-panels">
     {services.map(service => <section key={service.id} id={`oferta-${service.id}`} className="offer-service-panel" hidden={selected?.id !== service.id} aria-labelledby={`service-title-${service.id}`} tabIndex={-1}>
-      <div className="service-panel-heading"><div><p className="eyebrow">Szczegóły oferty</p><h3 id={`service-title-${service.id}`}>{service.title}</h3></div><a href="#oferta" className="panel-close" aria-label="Zamknij szczegóły oferty" onClick={() => requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>(`#${service.id} .circle-link`)?.focus({ preventScroll: true }))}><X size={21}/></a></div>
+      <div className="service-panel-heading"><div><p className="eyebrow">Szczegóły oferty</p><h3 id={`service-title-${service.id}`}>{service.title}</h3></div><a href="#oferta" className="panel-close" aria-label="Zamknij szczegóły oferty" onClick={() => requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>(`#${service.id} .offer-card-link`)?.focus({ preventScroll: true }))}><X size={21}/></a></div>
       <p className="service-headline">{service.headline}</p>
       <p className="service-panel-lead">{service.description}</p>
       {service.id === 'szkolenia' && <nav className="training-topic-links" aria-label="Obszary szkoleń">{trainingTopics.map(item => <a key={item.id} href={trainingHref(item.id)}>{item.title}<ArrowRight size={18} aria-hidden="true"/></a>)}</nav>}
@@ -60,8 +60,8 @@ export function ServiceDetails() {
 }
 
 export function CollaborationProcess() {
-  return <section id="wspolpraca" className="collaboration-section scaffold" aria-labelledby="collaboration-title">
+  return <section id="wspolpraca" className="collaboration-section scaffold" aria-labelledby="collaboration-title" data-reveal>
     <div className="collaboration-heading"><p className="eyebrow">Od rozmowy do działania</p><h2 id="collaboration-title">Jak wygląda współpraca?</h2><p>Najpierw rozumiemy wyzwanie. Potem dobieramy działania.</p></div>
-    <ol>{collaboration.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+    <ol className="collaboration-timeline">{collaboration.map((step, index) => <li className="collaboration-step" key={step.title}><span className="step-marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
   </section>;
 }

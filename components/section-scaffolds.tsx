@@ -20,18 +20,18 @@ const servicePhotos = [
 export function SectionScaffolds() {
   return <>
     <svg width="0" height="0" aria-hidden="true" className="photo-clip-defs"><defs><clipPath id="service-photo-clip" clipPathUnits="objectBoundingBox"><path d="M .1 0 H .88 Q 1 0 1 .14 V .86 Q 1 1 .86 1 H .42 C .25 1 .2 .92 .15 .79 L .025 .2 Q -.04 0 .1 0 Z"/></clipPath></defs></svg>
-    <div className="scaffolds container">
+    <div className="scaffolds home-sections container">
       <section id="o-nas" className="founder-section scaffold" aria-labelledby="founder-title">
         <div className="founder-photo"><Image src={assetPath("/patrycja-zwierzchowska.jpg")} alt="Patrycja Zwierzchowska, założycielka Impact Lab" width={1024} height={1024} sizes="(max-width: 600px) 100vw, 36vw"/></div>
         <div className="founder-copy"><p className="eyebrow">O firmie</p><h2 id="founder-title">{company.headline}</h2><p>{company.introduction}</p></div>
         <aside className="founder-note"><span className="quote-mark" aria-hidden="true">“</span><p>{company.quote}</p><div><strong>Patrycja Zwierzchowska</strong><span>Założycielka Impact Lab</span><span>Trenerka · Konsultantka · Facylitatorka</span></div></aside>
       </section>
-      <section id="doswiadczenie" className="company-figures scaffold" aria-labelledby="figures-title"><div className="figures-heading"><h2 id="figures-title">Firma w liczbach</h2><p>Doświadczenie zawodowe i projektowe, na którym opiera się Impact Lab.</p></div><div className="experience-strip">{companyFigures.map(figure => <div key={figure.value}><strong>{figure.value}</strong><p>{figure.label}</p></div>)}</div></section>
-      <section id="jak-dzialamy" className="method-section scaffold" aria-labelledby="method-title">
+      <section id="doswiadczenie" className="company-figures scaffold" aria-labelledby="figures-title" data-reveal><div className="figures-heading"><h2 id="figures-title">Firma w liczbach</h2><p>Doświadczenie zawodowe i projektowe, na którym opiera się Impact Lab.</p></div><div className="experience-strip">{companyFigures.map(figure => <div key={figure.value}><strong>{figure.value}</strong><p>{figure.label}</p></div>)}</div></section>
+      <section id="jak-dzialamy" className="method-section scaffold" aria-labelledby="method-title" data-reveal>
         <div className="method-intro"><h2 id="method-title">Dlaczego <span className="accent">to działa?</span></h2><p>Rozumiemy złożoność organizacji. Łączymy różne perspektywy i angażujemy ludzi w tworzenie rozwiązań.</p><a href="#wspolpraca" className="button button-outline">Poznaj nasz sposób działania <ArrowRight size={16}/></a></div>
         <div className="methods methods-differentiators">{differentiators.map(({title,text}) => <article key={title}><h3>{title}</h3><p>{text}</p><span className="method-dot" aria-hidden="true"/></article>)}</div>
       </section>
-      <section id="podejscie" className="company-approach scaffold" aria-labelledby="approach-title">
+      <section id="podejscie" className="company-approach scaffold" aria-labelledby="approach-title" data-reveal>
         <div className="company-approach-intro">
           <h2 id="approach-title">Myślimy odważnie. Działamy konkretnie. Dowozimy rezultaty.</h2>
           <p>Kwestionujemy status quo, zadajemy niewygodne pytania i nie komplikujemy tego, co można zrobić prościej. Działamy z energią, inicjatywą i nastawieniem na cel. Mówimy wprost, pracujemy rzetelnie i szukamy rozwiązań, które mają sens w praktyce.</p>
@@ -54,18 +54,21 @@ export function SectionScaffolds() {
         <ExperienceDetails/>
       </details>
 
-      <section id="oferta" className="offer scaffold" aria-labelledby="offer-title">
+      <section id="oferta" className="offer scaffold" aria-labelledby="offer-title" data-reveal>
         <div className="section-heading"><h2 id="offer-title">Trzy filary, jeden cel <span>— trwała zmiana.</span></h2><a className="button button-outline" href="#wspolpraca">Jak współpracujemy <ArrowRight size={16}/></a></div>
-        <div className="pillar-grid">{pillars.map(({ id,title,text }, index) => <article id={id} key={id} className="pillar pillar-without-icon">
-          <div className={`pillar-visual visual-${index}`}><Image src={assetPath(servicePhotos[index].src)} alt={servicePhotos[index].alt} fill sizes="(max-width: 600px) 55vw, (max-width: 900px) 18vw, 240px"/></div>
-          <h3>{title}</h3><span className="small-rule"/>
-          <div className="pillar-bottom"><p>{text}</p><a href={`#oferta-${id}`} className="circle-link" aria-label={`Poznaj ofertę: ${title}`}><ArrowRight size={19}/></a></div>
+        <div className="offer-cards">{pillars.map(({ id,title,text }, index) => <article id={id} key={id} className="offer-card">
+          <a href={`#oferta-${id}`} className="offer-card-link" aria-label={`Poznaj ofertę: ${title}`}>
+            <div className={`offer-card-photo visual-${index}`}><Image src={assetPath(servicePhotos[index].src)} alt={servicePhotos[index].alt} fill sizes="(max-width: 600px) 96px, (max-width: 900px) 150px, 160px"/></div>
+            <div className="offer-card-heading"><h3>{title}</h3><span className="small-rule" aria-hidden="true"/></div>
+            <p>{text}</p>
+            <span className="offer-card-action" aria-hidden="true">Poznaj ofertę <ArrowRight size={18}/></span>
+          </a>
         </article>)}</div>
         <ServiceDetails/>
       </section>
 
       <CollaborationProcess/>
-      <section id="kontakt" className="contact-banner contact-orbital scaffold" aria-labelledby="contact-title"><div><h2 id="contact-title">Porozmawiajmy<br/>o możliwościach<span className="accent">.</span></h2><p>Opowiedz nam o swoich wyzwaniach.<br/>Zobaczmy, jak możemy Cię wesprzeć.</p></div><div className="contact-details"><a href="mailto:patrycja@impact-lab.pl">patrycja@impact-lab.pl</a><a href="tel:+48606721789">+48 606 721 789</a><span>Warszawa</span></div></section>
+      <section id="kontakt" className="contact-banner contact-orbital scaffold" aria-labelledby="contact-title" data-reveal><div><h2 id="contact-title">Porozmawiajmy o możliwościach<span className="accent">.</span></h2><p>Opowiedz nam o swoich wyzwaniach. Zobaczmy, jak możemy Cię wesprzeć.</p></div><div className="contact-details"><a href="mailto:patrycja@impact-lab.pl">patrycja@impact-lab.pl</a><a href="tel:+48606721789">+48 606 721 789</a><span>Warszawa</span></div></section>
 
     </div>
     <Footer/>
