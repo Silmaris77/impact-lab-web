@@ -23,7 +23,7 @@ export function ProgramPage({ program }: { program: DevelopmentProgram }) {
     <a href="#main" className="skip-link">Przejdź do treści</a><Header onHomePage={false}/>
     <main id="main" tabIndex={-1} className="program-page">
       <section className="program-hero container" aria-labelledby="program-title">
-        <a className="program-back" href={assetPath('/#programy')}><ArrowLeft size={17} aria-hidden="true"/>Programy rozwojowe</a>
+        <a className="program-back" href={assetPath('/#oferta')}><ArrowLeft size={17} aria-hidden="true"/>Oferta</a>
         <div className="program-hero-grid"><div><p className="eyebrow">Program rozwojowy</p><h1 id="program-title">{program.title}</h1><p className="program-subtitle">{program.subtitle}</p></div>
           <div><p className="program-introduction">{program.introduction}</p><div className="program-hero-actions"><a className="button button-primary" href="#kontakt-program">Porozmawiajmy o programie <ArrowRight size={17} aria-hidden="true"/></a><a className="button button-outline" href="#przebieg">Zobacz przebieg <ArrowRight size={17} aria-hidden="true"/></a></div></div>
         </div>
@@ -42,7 +42,7 @@ export function ProgramPage({ program }: { program: DevelopmentProgram }) {
           <div className={`program-modules${stage.modules.length === 1 ? ' program-modules-single' : ''}`}>{stage.modules.map(module => <Module key={module.title} module={module}/>)}</div>
         </section>)}</div>
         <section id="kontakt-program" className="program-contact" aria-labelledby="program-contact-title"><div><p className="eyebrow">Zacznijmy od rozmowy</p><h2 id="program-contact-title">Porozmawiajmy o Twoim zespole.</h2><p>Opowiedz nam o swoich wyzwaniach. Wspólnie ustalimy, od czego warto zacząć.</p></div><div><a className="button button-primary" href="mailto:patrycja@impact-lab.pl">Napisz do Patrycji <ArrowRight size={17} aria-hidden="true"/></a><a className="program-contact-phone" href="tel:+48606721789">+48 606 721 789</a></div></section>
-        <nav className="program-bottom-nav" aria-label="Pozostała oferta"><a href={assetPath('/#programy')}><ArrowLeft size={17} aria-hidden="true"/>Wróć do programów</a><a href={assetPath(programHref(other.slug))}>{other.title}<ArrowRight size={17} aria-hidden="true"/></a></nav>
+        <nav className="program-bottom-nav" aria-label="Pozostała oferta"><a href={assetPath('/#oferta')}><ArrowLeft size={17} aria-hidden="true"/>Wróć do oferty</a><a href={assetPath(programHref(other.slug))}>{other.title}<ArrowRight size={17} aria-hidden="true"/></a></nav>
       </div>
     </main><Footer onHomePage={false}/>
   </>;

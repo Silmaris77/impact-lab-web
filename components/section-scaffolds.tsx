@@ -4,7 +4,6 @@ import { ArrowRight } from 'lucide-react';
 import { company, companyFigures, differentiators } from '@/lib/company';
 import { ServiceDetails, CollaborationProcess } from './service-details';
 import { ExperienceDetails } from './experience-details';
-import { ProgramCards } from './program-cards';
 import { Footer } from './footer';
 
 const pillars = [
@@ -24,7 +23,7 @@ export function SectionScaffolds() {
     <div className="scaffolds container">
       <section id="o-nas" className="founder-section scaffold" aria-labelledby="founder-title">
         <div className="founder-photo"><Image src={assetPath("/patrycja-zwierzchowska.jpg")} alt="Patrycja Zwierzchowska, założycielka Impact Lab" width={1024} height={1024} sizes="(max-width: 600px) 100vw, 36vw"/></div>
-        <div className="founder-copy"><p className="eyebrow">O firmie</p><h2 id="founder-title">{company.headline}</h2><p>{company.introduction}</p><a href="#firma" className="button button-outline">Poznaj nas <ArrowRight size={16}/></a></div>
+        <div className="founder-copy"><p className="eyebrow">O firmie</p><h2 id="founder-title">{company.headline}</h2><p>{company.introduction}</p></div>
         <aside className="founder-note"><span className="quote-mark" aria-hidden="true">“</span><p>{company.quote}</p><div><strong>Patrycja Zwierzchowska</strong><span>Założycielka Impact Lab</span><span>Trenerka · Konsultantka · Facylitatorka</span></div></aside>
       </section>
       <section id="doswiadczenie" className="company-figures scaffold" aria-labelledby="figures-title"><div className="figures-heading"><h2 id="figures-title">Firma w liczbach</h2><p>Doświadczenie zawodowe i projektowe, na którym opiera się Impact Lab.</p></div><div className="experience-strip">{companyFigures.map(figure => <div key={figure.value}><strong>{figure.value}</strong><p>{figure.label}</p></div>)}</div></section>
@@ -44,7 +43,6 @@ export function SectionScaffolds() {
           <p>Za Impact Lab stoi doświadczenie zdobywane w biznesie od 2008 roku oraz przekonanie, że najlepsze rozwiązania powstają wtedy, gdy łączymy wiedzę o organizacji, potencjał ludzi i odwagę do kwestionowania utartych sposobów działania.</p>
         </div>
       </section>
-      <details id="firma" className="founder-bio"><summary>Poznaj Impact Lab<ArrowRight size={20}/></summary><p>{company.description}</p><p>Wspieramy liderów, którzy chcą więcej niż utrzymania obecnego stanu. Pomagamy szukać możliwości rozwoju, angażować ludzi w zmianę i przekładać pomysły na działania.</p><p>Łączymy diagnozę, konsultacje, warsztaty, szkolenia i wsparcie wdrożeniowe. Najpierw poznajemy kontekst organizacji, potem dobieramy metody i projektujemy proces.</p></details>
       <details id="patrycja" className="founder-bio">
         <summary>Patrycja Zwierzchowska — projekty, klienci i certyfikaty<ArrowRight size={20}/></summary>
         <h3>Znam biznes od środka. Rozumiem ludzi. Łączę jedno z drugim.</h3>
@@ -65,7 +63,6 @@ export function SectionScaffolds() {
         </article>)}</div>
         <ServiceDetails/>
       </section>
-      <ProgramCards/>
 
       <CollaborationProcess/>
       <section id="kontakt" className="contact-banner contact-orbital scaffold" aria-labelledby="contact-title"><div><h2 id="contact-title">Porozmawiajmy<br/>o możliwościach<span className="accent">.</span></h2><p>Opowiedz nam o swoich wyzwaniach.<br/>Zobaczmy, jak możemy Cię wesprzeć.</p></div><a className="button button-primary" href="mailto:patrycja@impact-lab.pl">Napisz do nas <ArrowRight size={17}/></a><div className="contact-details"><a href="mailto:patrycja@impact-lab.pl">patrycja@impact-lab.pl</a><a href="tel:+48606721789">+48 606 721 789</a><span>Warszawa</span></div></section>
