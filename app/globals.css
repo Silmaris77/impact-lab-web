@@ -176,7 +176,7 @@ details>a { display:inline-flex; align-items:center; gap:16px; font-size:13px; c
 .service-outcome h3 { font-size:18px; letter-spacing:-.4px; margin-bottom:10px; }
 .service-outcome p { font-size:15px; line-height:1.65; margin:0; max-width:900px; }
 .service-expanded>.button { font-size:14px; white-space:normal; text-align:center; }
-.collaboration-section { border-radius:30px; background:linear-gradient(120deg,#f6f3fc,#faf8fd); padding:34px 36px; margin:0 0 30px; }
+.collaboration-section { border-radius:30px; background:linear-gradient(120deg,#f6f3fc,#faf8fd); padding:34px 36px; margin:30px 0; }
 .collaboration-heading h2 { font-size:32px; margin-bottom:12px; }
 .collaboration-heading>p:last-child { color:#51495e; font-size:16px; margin:0 0 30px; }
 .collaboration-section ol { display:grid; grid-template-columns:repeat(4,1fr); list-style:none; padding:0; margin:0; counter-reset:steps; }
@@ -268,20 +268,20 @@ summary:hover { color:var(--magenta); }
 .methods article { display:flex; flex-direction:column; }
 .methods svg { flex-shrink:0; }
 .methods h3 { min-height:42px; }
-.contact-orbital { isolation:isolate; min-height:215px; background:linear-gradient(110deg,#faedf7,#f7f0fb 65%,#efeaf7); }
+.contact-orbital { isolation:isolate; min-height:215px; grid-template-columns:minmax(0,2fr) minmax(0,1fr); background:linear-gradient(110deg,#faedf7,#f7f0fb 65%,#efeaf7); }
 .contact-orbital::after { display:none; }
-.contact-orbital>div:first-child,.contact-orbital>.button,.contact-orbital .contact-details { position:relative; z-index:2; }
+.contact-orbital>div:first-child,.contact-orbital .contact-details { position:relative; z-index:2; }
 .contact-sphere { position:absolute; z-index:0; pointer-events:none; width:245px; height:245px; border-radius:50%; left:59%; bottom:-83px; background:radial-gradient(circle at 73% 23%,#ffc3e5 0%,#ff53ad 14%,#ed007b 38%,#ae004c 74%,#e83b8d 94%,#ffacd6); box-shadow:inset -12px -12px 24px #8c00352b,0 0 0 24px #ed007a06,0 0 0 48px #ed007a04; }
-.contact-orbital .contact-details { font-size:15px; line-height:1.5; }
+.contact-orbital .contact-details { grid-column:auto; justify-self:stretch; flex-direction:column; padding:25px 0; gap:10px; font-size:15px; line-height:1.5; }
 .contact-orbital .contact-details span { color:#5e526b; font-size:14px; }
 @media(max-width:900px) { .contact-sphere { left:auto; right:-35px; bottom:-100px; }.contact-orbital .contact-details { padding-right:135px; } }
 @media(max-width:600px) {
   .offer-service-panel { padding:24px 19px; border-radius:22px; }
   .service-panel-heading h3 { font-size:25px; }
   .service-panel-heading .eyebrow { font-size:10px; letter-spacing:1.8px; }
-  .contact-orbital { padding-bottom:35px; }
+  .contact-orbital { grid-template-columns:1fr; padding-bottom:35px; }
   .contact-sphere { width:210px; height:210px; right:-100px; bottom:-84px; }
-  .contact-orbital .contact-details { padding-right:45px; }
+  .contact-orbital .contact-details { padding:0; }
   .methods h3 { min-height:42px; }
 }
 
