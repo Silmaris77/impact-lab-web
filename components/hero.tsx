@@ -1,31 +1,21 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { hero } from '@/lib/content';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const slides = [
   {
-    title: ['Ambitni ludzie.', 'Mądrzejsze organizacje.'],
-    lead: hero.lead,
-    description: hero.description,
-    duration: 8000,
-  },
-  {
     title: ['Wiedzieć więcej to za mało.', 'Rozwijaj to, co robi różnicę.'],
-    lead: '',
     description: 'Projektujemy rozwój wokół realnych wyzwań biznesu. Wzmacniamy kompetencje, które pomagają ludziom działać skuteczniej — indywidualnie, w zespołach i w całej organizacji.',
     duration: 12000,
   },
   {
     title: ['Najpierw fakty. Potem decyzje.', 'Bez założeń i zbędnych działań.'],
-    lead: '',
-    description: 'Nie wszystko, co wygląda na problem, jest jego przyczyną. Nie wszystko, co głośne w organizacji, jest najważniejsze. Pomagamy zrozumieć organizację, zespoły i ludzi. Łączymy dane, obserwacje i perspektywy pracowników. Dostarczamy obiektywnych podstaw co warto zmienić, a czego nie trzeba zmieniać wcale.',
+    description: 'Nie wszystko, co wygląda na problem, jest jego przyczyną. Nie wszystko, co głośne w organizacji, jest najważniejsze. Pomagamy zrozumieć organizację, zespoły i ludzi. Łączymy dane, obserwacje i perspektywy pracowników.',
     duration: 20000,
   },
   {
     title: ['Nie kopiuj rynku.', 'Stwórz to, czego jeszcze na nim nie ma.'],
-    lead: '',
     description: 'Facylitujemy pracę zespołów, pomagając im przełamywać schematy i tworzyć odważne rozwiązania — od standardów i procesów po nowe modele współpracy i systemy oceny. Tak powstają pomysły, które pomagają biznesowi wyprzedzać konkurencję.',
     duration: 15000,
   },
@@ -78,11 +68,7 @@ export function Hero() {
     aria-roledescription="karuzela"
     onMouseEnter={() => setHovered(true)}
     onMouseLeave={() => setHovered(false)}
-    onFocusCapture={event => {
-      if (!(event.target instanceof Element) || !event.target.closest('[data-rotation-control]')) {
-        setAutoPlay(false);
-      }
-    }}
+    onFocusCapture={() => setAutoPlay(false)}
   >
     <div className="hero-copy">
       <div id="hero-slides" className="hero-slides" aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
@@ -96,12 +82,12 @@ export function Hero() {
           aria-hidden={index !== activeSlide}
           inert={index !== activeSlide}
         >
-          <h1 id={`hero-heading-${index}`} className={index === 0 ? undefined : 'hero-slide-heading'}>
+          <h1 id={`hero-heading-${index}`} className="hero-slide-heading">
             {slide.title.map((line, lineIndex) => <span className="hero-heading-line" key={line}>
-              {index === 0 && lineIndex === 1 ? <>{line.slice(0, -1)}<span className="period">.</span></> : line}
+              {lineIndex === slide.title.length - 1 ? <>{line.slice(0, -1)}<span className="period">.</span></> : line}
             </span>)}
           </h1>
-          <p className="hero-description">{slide.lead && <><strong>{slide.lead}</strong><br/></>}{slide.description}</p>
+          <p className="hero-description">{slide.description}</p>
         </div>)}
       </div>
       <div className="hero-actions"><a className="button button-primary" href="#oferta">Poznaj naszą ofertę <ArrowRight size={17}/></a><a className="button button-outline" href="#kontakt">Porozmawiajmy <ArrowRight size={17}/></a></div>
@@ -119,7 +105,6 @@ export function Hero() {
           ><span/></button>)}
         </div>
         <button className="hero-carousel-button" type="button" aria-label="Następny slajd" aria-controls="hero-slides" onClick={() => selectSlide(activeSlide + 1)}><ChevronRight size={18} aria-hidden="true"/></button>
-        {!reducedMotion && <button className="hero-carousel-button hero-carousel-rotation" type="button" data-rotation-control aria-label={rotating ? 'Wstrzymaj automatyczne przewijanie' : 'Wznów automatyczne przewijanie'} onClick={() => setAutoPlay(current => !current)}>{rotating ? <Pause size={15} aria-hidden="true"/> : <Play size={15} aria-hidden="true"/>}</button>}
       </div>
     </div>
   </section>;

@@ -309,12 +309,11 @@ summary:hover { color:var(--magenta); }
 .hero-carousel-dot span { width:8px; height:8px; border-radius:999px; background:#cec6d8; transition:width .25s,background .25s; }
 .hero-carousel-dot[aria-current="true"] span { width:24px; background:var(--magenta); }
 .hero-carousel-dot:hover span { background:var(--magenta); }
-.hero-carousel-rotation { margin-left:4px; }
 @keyframes hero-slide-in { from { opacity:0; transform:translateX(80px); } to { opacity:1; transform:translateX(0); } }
 @media(max-width:600px) {
   .hero-centered .hero-slide-heading { font-size:clamp(27px,7.4vw,36px); letter-spacing:-1.2px; }
   .hero-carousel-controls { gap:4px; margin-top:10px; }
-  .hero-carousel-dot { width:clamp(28px,8vw,36px); }
+  .hero-carousel-dot { width:clamp(24px,7vw,32px); }
 }
 @media(max-width:600px) {
   .header { height:64px; }
@@ -403,6 +402,13 @@ summary:hover { color:var(--magenta); }
 .figures-heading p { margin:0; color:#62596e; font-size:14px; }
 .company-figures .experience-strip strong { font-size:30px; }
 .company-figures { margin-bottom:24px; }
+.company-approach { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:48px; padding:40px; margin-bottom:28px; border-radius:32px; background:var(--lavender); }
+.company-approach h2 { font-size:clamp(28px,2.8vw,36px); line-height:1.2; letter-spacing:-1.2px; margin-bottom:22px; }
+.company-approach p { margin:0 0 18px; font-size:16px; line-height:1.7; color:#51495e; }
+.company-approach p:last-child { margin-bottom:0; }
+.company-approach strong { color:var(--dark); font-weight:750; }
+@media(max-width:900px) { .company-approach { grid-template-columns:1fr; gap:24px; padding:32px; } }
+@media(max-width:600px) { .company-approach { padding:26px 24px; border-radius:28px; }.company-approach h2 { font-size:28px; letter-spacing:-.8px; margin-bottom:18px; } }
 .site-footer { padding:14px 0; }
 .footer-brand { padding:6px; background:#fff; border-radius:8px; flex-shrink:0; }
 .footer-inner .footer-brand img { filter:none; width:154px; max-width:100%; }
