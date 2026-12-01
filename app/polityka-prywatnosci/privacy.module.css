@@ -1,0 +1,142 @@
+.page {
+  padding-block: 24px 64px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 24px;
+  color: #655a70;
+  font-size: 14px;
+}
+
+.back:hover {
+  color: var(--magenta);
+}
+
+.intro {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 28px;
+  background: var(--lavender);
+}
+
+.intro h1 {
+  margin: 0 0 20px;
+  font-size: clamp(30px, 4.5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  overflow-wrap: anywhere;
+}
+
+.intro p:last-child {
+  margin-bottom: 0;
+}
+
+.contents {
+  margin-block: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e8e1f0;
+}
+
+.contents h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  letter-spacing: -.3px;
+}
+
+.contents ol {
+  display: grid;
+  list-style: decimal;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 32px;
+  padding-left: 22px;
+}
+
+.contents a {
+  display: block;
+  padding-block: 9px;
+}
+
+.body {
+  max-width: 800px;
+}
+
+.body section {
+  margin-top: 32px;
+}
+
+.body h2 {
+  margin: 0 0 16px;
+  font-size: clamp(23px, 2.5vw, 28px);
+  line-height: 1.3;
+  letter-spacing: -.6px;
+}
+
+.body p,
+.intro p:not(:first-child),
+.body li {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #51495e;
+}
+
+.intro p.updated {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #655a70;
+}
+
+.body p {
+  margin: 0 0 16px;
+}
+
+.body ul {
+  list-style: disc;
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+
+.body li {
+  margin-bottom: 8px;
+}
+
+.body li::marker,
+.contents li::marker {
+  color: var(--magenta);
+}
+
+.body a,
+.contents a {
+  color: #ac0050;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.body a:hover,
+.contents a:hover {
+  color: var(--dark);
+}
+
+.body strong {
+  color: var(--dark);
+  font-weight: 750;
+}
+
+@media (max-width: 600px) {
+  .page { padding-block: 12px 40px; }
+  .back { margin-bottom: 16px; }
+  .contents ol { grid-template-columns: 1fr; gap: 0; }
+  .contents a { padding-block: 11px; }
+}
+
+@media print {
+  .page { width: 100%; padding: 0; }
+  .back, .contents { display: none; }
+  .intro { padding: 0; background: none; }
+  .body { max-width: none; }
+  .body section { break-inside: avoid; }
+}

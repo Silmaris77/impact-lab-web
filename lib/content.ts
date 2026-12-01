@@ -1,3 +1,8 @@
+export const siteMetadata = {
+  title: 'Impact Lab — szkolenia i doradztwo',
+  description: 'Szkolenia i doradztwo dla organizacji. Rozwijamy kompetencje, diagnozujemy wyzwania i pomagamy zespołom projektować skuteczne rozwiązania.',
+};
+
 export const navigation = [
   { label: 'Szkolenia', href: '#oferta-szkolenia' },
   { label: 'Diagnoza', href: '#oferta-diagnoza' },
