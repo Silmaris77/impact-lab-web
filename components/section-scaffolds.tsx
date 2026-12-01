@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { company, companyFigures, differentiators } from '@/lib/company';
 import { ServiceDetails, CollaborationProcess } from './service-details';
-import { ExperienceDetails } from './experience-details';
 import { Footer } from './footer';
 
 const pillars = [
@@ -24,11 +23,11 @@ export function SectionScaffolds() {
       <section id="o-nas" className="founder-section scaffold" aria-labelledby="founder-title">
         <div className="founder-photo"><Image src={assetPath("/patrycja-zwierzchowska.jpg")} alt="Patrycja Zwierzchowska, założycielka Impact Lab" width={1024} height={1024} sizes="(max-width: 600px) 100vw, 36vw"/></div>
         <div className="founder-copy"><p className="eyebrow">O firmie</p><h2 id="founder-title">{company.headline}</h2><p>{company.introduction}</p></div>
-        <aside className="founder-note"><span className="quote-mark" aria-hidden="true">“</span><p>{company.quote}</p><div><strong>Patrycja Zwierzchowska</strong><span>Założycielka Impact Lab</span><span>Trenerka · Konsultantka · Facylitatorka</span></div></aside>
+        <aside className="founder-note founder-note-profile"><span className="quote-mark" aria-hidden="true">“</span><p>{company.quote}</p><div><strong>Patrycja Zwierzchowska</strong><span>Założycielka Impact Lab</span><span>Trenerka · Konsultantka · Facylitatorka</span></div><a className="founder-profile-link" href={assetPath('/patrycja-zwierzchowska/')} aria-label="Poznaj Patrycję Zwierzchowską">Poznaj <ArrowRight size={16} aria-hidden="true"/></a></aside>
       </section>
       <section id="doswiadczenie" className="company-figures scaffold" aria-labelledby="figures-title" data-reveal><div className="figures-heading"><h2 id="figures-title">Firma w liczbach</h2><p>Doświadczenie zawodowe i projektowe, na którym opiera się Impact Lab.</p></div><div className="experience-strip">{companyFigures.map(figure => <div key={figure.value}><strong>{figure.value}</strong><p>{figure.label}</p></div>)}</div></section>
       <section id="jak-dzialamy" className="method-section scaffold" aria-labelledby="method-title" data-reveal>
-        <div className="method-intro"><h2 id="method-title">Dlaczego <span className="accent">to działa?</span></h2><p>Rozumiemy złożoność organizacji. Łączymy różne perspektywy i angażujemy ludzi w tworzenie rozwiązań.</p><a href="#wspolpraca" className="button button-outline">Poznaj nasz sposób działania <ArrowRight size={16}/></a></div>
+        <div className="method-intro"><h2 id="method-title">Dlaczego <span className="accent">to działa?</span></h2><p>Rozumiemy złożoność organizacji. Łączymy różne perspektywy i angażujemy ludzi w tworzenie rozwiązań.</p></div>
         <div className="methods methods-differentiators">{differentiators.map(({title,text}) => <article key={title}><h3>{title}</h3><p>{text}</p><span className="method-dot" aria-hidden="true"/></article>)}</div>
       </section>
       <section id="podejscie" className="company-approach scaffold" aria-labelledby="approach-title" data-reveal>
@@ -43,16 +42,6 @@ export function SectionScaffolds() {
           <p>Za Impact Lab stoi doświadczenie zdobywane w biznesie od 2008 roku oraz przekonanie, że najlepsze rozwiązania powstają wtedy, gdy łączymy wiedzę o organizacji, potencjał ludzi i odwagę do kwestionowania utartych sposobów działania.</p>
         </div>
       </section>
-      <details id="patrycja" className="founder-bio">
-        <summary>Patrycja Zwierzchowska — projekty, klienci i certyfikaty<ArrowRight size={20}/></summary>
-        <h3>Znam biznes od środka. Rozumiem ludzi. Łączę jedno z drugim.</h3>
-        <p>Moje doświadczenie zawodowe zaczęło się od pracy w sprzedaży i obsłudze klienta, a następnie objęło HR w firmach finansowych i usługowych. Znam rzeczywistość, w której trzeba realizować cele, mierzyć się z presją i szukać rozwiązań mimo ograniczeń.</p>
-        <p>Od 2008 roku pracuję jako ekspert rozwoju, rozwijając ludzi, zespoły i organizacje. Projektuję i realizuję działania rozwojowe oraz diagnostyczne, wspieram menedżerów i pomagam zespołom wypracowywać rozwiązania odpowiadające na rzeczywiste wyzwania biznesowe.</p>
-        <p>Dziś łączę te doświadczenia w pracy z obszarami, w których sposób działania ludzi bezpośrednio wpływa na wyniki: sprzedażą, obsługą klienta, przywództwem i współpracą.</p>
-        <p>Nie zaczynam od gotowego programu. Najpierw sprawdzam, co naprawdę stoi za wyzwaniem. Potem dobieram metody i projektuję proces — od diagnozy, przez rozwój kompetencji, po warsztaty, w których zespoły tworzą własne rozwiązania.</p>
-        <p>Facylituję, zamiast tylko przekazywać wiedzę. Angażuję, zamiast narzucać odpowiedzi. Stawiam na szczerość, prostotę i konkret. Wierzę, że najlepsze efekty pojawiają się wtedy, gdy odważnie kwestionujemy to, co przestało działać, wykorzystujemy potencjał ludzi i przekładamy dobre pomysły na działanie.</p>
-        <ExperienceDetails/>
-      </details>
 
       <section id="oferta" className="offer scaffold" aria-labelledby="offer-title" data-reveal>
         <div className="section-heading"><h2 id="offer-title">Trzy filary, jeden cel <span>— trwała zmiana.</span></h2><a className="button button-outline" href="#wspolpraca">Jak współpracujemy <ArrowRight size={16}/></a></div>
@@ -68,7 +57,7 @@ export function SectionScaffolds() {
       </section>
 
       <CollaborationProcess/>
-      <section id="kontakt" className="contact-banner contact-orbital scaffold" aria-labelledby="contact-title" data-reveal><div><h2 id="contact-title">Porozmawiajmy o możliwościach<span className="accent">.</span></h2><p>Opowiedz nam o swoich wyzwaniach. Zobaczmy, jak możemy Cię wesprzeć.</p></div><div className="contact-details"><a href="mailto:patrycja@impact-lab.pl">patrycja@impact-lab.pl</a><a href="tel:+48606721789">+48 606 721 789</a><span>Warszawa</span></div></section>
+      <section id="kontakt" className="contact-banner contact-orbital scaffold" aria-labelledby="contact-title" data-reveal><div><h2 id="contact-title">Porozmawiajmy o możliwościach<span className="contact-period" aria-hidden="true"/><span className="sr-only">.</span></h2><p>Opowiedz nam o swoich wyzwaniach. Zobaczmy, jak możemy Cię wesprzeć.</p></div><div className="contact-details"><a href="mailto:patrycja@impact-lab.pl">patrycja@impact-lab.pl</a><a href="tel:+48606721789">+48 606 721 789</a><span>Warszawa</span></div></section>
 
     </div>
     <Footer/>

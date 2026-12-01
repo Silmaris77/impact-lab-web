@@ -43,7 +43,6 @@ export function ServiceDetails() {
         <div><h4>Kiedy warto?</h4><p>{service.need}</p><h4>Obszary pracy</h4><ul>{service.areas.map(area => <li key={area}><Check size={16} aria-hidden="true"/>{area}</li>)}</ul></div>
         <div><h4>Przykładowe zakresy</h4><ul>{service.examples.map(example => <li key={example}><Check size={16} aria-hidden="true"/>{example}</li>)}</ul><h4>Jak pracujemy?</h4><p>{service.approach}</p></div>
       </div>
-      <div className="service-outcome"><h4>Cel współpracy</h4><p>{service.outcome}</p></div>
       <RelatedPrograms/>
       <a className="button button-primary" href="#kontakt">Porozmawiajmy o Twoim projekcie <ArrowRight size={17}/></a>
     </section>)}

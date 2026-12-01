@@ -112,7 +112,7 @@ details[open] summary svg { transform:rotate(90deg); }
 details p { max-width:780px; font-size:14px; color:#51495e; margin:0 0 16px; }
 details .service-areas { color:#85728e; }
 details>a { display:inline-flex; align-items:center; gap:16px; font-size:13px; color:var(--magenta); margin-bottom:20px; font-weight:650; }
-.site-footer { background:#10111b; color:white; padding:26px 0; }
+.site-footer { background:var(--dark); color:white; padding:26px 0; }
 .footer-inner { width:min(1160px,calc(100% - 80px)); margin:auto; display:flex; align-items:center; gap:35px; justify-content:space-between; }
 .footer-inner img { width:145px; height:auto; filter:brightness(0) invert(1); }
 .footer-inner p { font-size:10px; margin:8px 0 0; color:#d8d4e2; }
@@ -415,7 +415,7 @@ summary:hover { color:var(--magenta); }
 @media(max-width:900px) { .company-approach { grid-template-columns:1fr; gap:24px; padding:32px; } }
 @media(max-width:600px) { .company-approach { padding:26px 24px; border-radius:28px; }.company-approach h2 { font-size:28px; letter-spacing:-.8px; margin-bottom:18px; } }
 .site-footer { padding:14px 0; }
-.footer-brand { padding:6px; background:#fff; border-radius:8px; flex-shrink:0; }
+.footer-brand { padding:0; background:transparent; flex-shrink:0; }
 .footer-inner .footer-brand img { filter:none; width:154px; max-width:100%; }
 .founder-bio > .button { margin-bottom:15px; white-space:normal; text-align:center; }
 .experience-details { margin-top:28px; }

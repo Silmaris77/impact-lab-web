@@ -9,7 +9,7 @@ import { trainingTopics, trainingHref } from '@/lib/training';
 import { developmentPrograms, programHref } from '@/lib/programs';
 import Image from 'next/image';
 
-export function Header({ onHomePage = true }: { onHomePage?: boolean }) {
+export function Header({ onHomePage = true, contactHref }: { onHomePage?: boolean; contactHref?: string }) {
   const sectionHref = (hash: string) => onHomePage ? hash : assetPath(`/${hash}`);
   const [open, setOpen] = useState(false);
   const [trainingOpen, setTrainingOpen] = useState(false);
@@ -80,7 +80,7 @@ export function Header({ onHomePage = true }: { onHomePage?: boolean }) {
           {developmentPrograms.map(program => <li key={program.slug}><a href={assetPath(programHref(program.slug))} onClick={close}>{program.title}<ArrowRight size={15} aria-hidden="true"/></a></li>)}
         </ul>
       </div> : <a key={item.href} href={sectionHref(item.href)} onClick={close}>{item.label}</a>)}</nav>
-    <a className="button button-primary header-cta" href={onHomePage ? '#kontakt' : '#kontakt-program'}>Porozmawiajmy <ArrowRight size={16}/></a>
+    <a className="button button-primary header-cta" href={contactHref ?? (onHomePage ? '#kontakt' : '#kontakt-program')}>Porozmawiajmy <ArrowRight size={16}/></a>
     <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? 'Zamknij menu' : 'Otwórz menu'} onClick={() => { setOpen(!open); setTrainingOpen(false); }}>{open ? <X/> : <Menu/>}</button>
     <nav id="mobile-navigation" aria-label="Nawigacja mobilna" className="mobile-nav" hidden={!open}>{navigation.map(item => item.href === '#oferta-szkolenia' ?
       <div key={item.href} className="mobile-training-group">

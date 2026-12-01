@@ -12,6 +12,36 @@ html { scroll-padding-top:var(--header-offset); }
 .scaffolds.home-sections > section,.scaffolds.home-sections > details { margin-block:0 var(--section-gap); }
 .scaffolds.home-sections > .founder-section:first-child { margin-block:0 var(--section-gap); }
 .home-sections .method-section { padding-block:8px 12px; }
+.founder-note-profile .quote-mark { height:34px; font-size:64px; }
+.founder-note-profile > p { margin-block:8px 14px; }
+.founder-note-profile > div { padding-top:12px; }
+.founder-profile-link { display:inline-flex; align-items:center; align-self:flex-start; gap:10px; min-height:44px; margin:6px 0 0 14px; color:var(--magenta); font-size:14px; font-weight:750; }
+.founder-profile-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.contact-period { display:inline-block; width:.24em; height:.24em; margin-left:.08em; border-radius:50%; background:var(--magenta); }
+
+/* Patrycja's profile shares the site's typography and source experience. */
+.profile-page { padding-bottom:40px; }
+.profile-hero { padding-block:24px 40px; }
+.profile-back { display:inline-flex; align-items:center; gap:10px; min-height:44px; margin-bottom:22px; font-size:14px; color:#655a70; }
+.profile-back:hover { color:var(--magenta); }
+.profile-hero-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); gap:48px; align-items:center; }
+.profile-portrait { overflow:hidden; border-radius:32px 32px 32px 12px; background:#202930; aspect-ratio:4/5; }
+.profile-portrait img { display:block; width:100%; height:100%; object-fit:cover; }
+.profile-introduction { min-width:0; }
+.profile-introduction h1 { font-size:clamp(34px,4.2vw,56px); line-height:1.08; letter-spacing:-2px; margin-bottom:14px; }
+.profile-introduction .profile-roles { margin:0 0 24px; color:var(--magenta); font-weight:650; }
+.profile-introduction h2 { font-size:clamp(24px,2.4vw,30px); line-height:1.3; letter-spacing:-.8px; margin-bottom:18px; }
+.profile-page p { font-size:16px; line-height:1.7; color:#51495e; }
+.profile-introduction > p:last-child { margin-bottom:0; }
+.profile-story { padding:32px 36px; border-radius:28px; background:var(--lavender); }
+.profile-story h2 { font-size:30px; letter-spacing:-1px; }
+.profile-story p { max-width:900px; margin:0 0 18px; }
+.profile-story p:last-child { margin-bottom:0; }
+.profile-experience { padding-block:40px 8px; }
+.profile-experience > h2 { font-size:30px; letter-spacing:-1px; }
+.profile-experience .experience-columns h3 { margin:0 0 20px; padding-bottom:16px; border-bottom:1px solid #e8e1f0; font-size:20px; }
+.profile-experience .experience-columns ul { list-style:disc; padding-left:20px; margin:0; }
+.profile-experience .experience-columns li { margin-bottom:10px; font-size:15px; line-height:1.65; color:#51495e; }
 
 /* A single clock drives the slide change and the progress indicator. */
 .hero-slides { touch-action:pan-y pinch-zoom; }
@@ -62,6 +92,9 @@ html { scroll-padding-top:var(--header-offset); }
   .offer-card-action { justify-content:flex-start; }
 }
 @media(max-width:900px) {
+  .home-sections .founder-section { row-gap:24px; }
+  .founder-section .founder-note-profile { display:flex; grid-column:1/-1; }
+  .profile-hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:28px; align-items:start; }
   .collaboration-section .collaboration-timeline { grid-template-columns:1fr; gap:28px; }
   .collaboration-section .collaboration-timeline > li { padding-left:70px; min-height:100px; }
   .step-marker { position:absolute; left:0; top:0; margin:0; }
@@ -72,6 +105,14 @@ html { scroll-padding-top:var(--header-offset); }
   :root { --section-gap:28px; --header-offset:72px; }
   .home-sections .method-section { padding-inline:12px; }
   .home-sections .company-approach { padding:26px 24px; }
+  .profile-hero { padding-block:12px 28px; }
+  .profile-hero-grid { grid-template-columns:1fr; gap:26px; }
+  .profile-portrait { max-width:360px; width:100%; aspect-ratio:1/1; margin-inline:auto; }
+  .profile-introduction h1 { font-size:clamp(31px,8.5vw,40px); letter-spacing:-1.3px; }
+  .profile-introduction .eyebrow { font-size:11px; }
+  .profile-story { padding:26px 24px; }
+  .profile-story h2,.profile-experience > h2 { font-size:27px; }
+  .profile-experience { padding-top:30px; }
   .offer-cards { gap:14px; }
   .offer-card { border-radius:22px; }
   .offer-card-link { grid-template-columns:minmax(0,1fr) 96px; grid-template-areas:'heading photo' 'description description' 'action action'; gap:16px; padding:20px; }
